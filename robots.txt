@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: http://ontier.co.kr/sitemap.xml
