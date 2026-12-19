@@ -25,3 +25,7 @@ details{border-top:1px solid var(--line)}details:last-child{border-bottom:1px so
 footer{display:flex;flex-wrap:wrap;gap:8px 26px;padding-block:34px 44px;background:#0c272b;color:#9fb7b4;font-size:15px}footer b{color:#fff}footer nav{display:flex;flex-wrap:wrap;gap:6px 20px;width:100%}footer nav a{color:#cfe0de;padding:4px 0;font-size:15px}
 @media(max-width:1000px){nav.m{display:none}.g3,.plans,.tm{grid-template-columns:1fr 1fr}.more{grid-template-columns:1fr 1fr}.mods,.cols{grid-template-columns:1fr}}
 @media(max-width:700px){header{height:66px;gap:16px}.logo svg{height:32px}.g3,.plans,.tm,.more{grid-template-columns:1fr}.bt .btn{flex:1;padding:0 14px}.ask{border-radius:28px 28px 0 0}}
+
+.btn.kk{background:#fee500;color:#191919;box-shadow:none}.btn.kk svg{width:22px;height:22px;margin-right:8px}
+.kfab{position:fixed;right:22px;bottom:22px;z-index:8;display:flex;align-items:center;gap:8px;height:56px;padding:0 22px 0 18px;border-radius:28px;background:#fee500;color:#191919;font:700 16px/1 PV,Pretendard,sans-serif;box-shadow:0 12px 26px -10px #0006}.kfab svg{width:24px;height:24px}
+@media(max-width:700px){.kfab{right:14px;bottom:14px;height:50px;padding:0 18px 0 14px;font-size:15px}}
