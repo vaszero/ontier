@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: http://ontier.co.kr/sitemap.xml
+Sitemap: https://ontier.co.kr/sitemap.xml
