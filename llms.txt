@@ -21,3 +21,6 @@
 
 - [홈페이지](https://ontier.co.kr/)
 - [네이버 블로그(출강 후기·교육 이야기)](https://blog.naver.com/shehtips)
+
+## 강의 후기
+- [강의 후기 27곳](https://ontier.co.kr/review/): 병원 CS교육, 조직문화, 리더십, 힐링·소진예방, 면접·진로 특강, 생성형 AI교육 출강 기록
