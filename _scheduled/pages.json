@@ -1,4 +1,8 @@
 [
-  {"publish": "2026-12-22", "open": "brochure/index.html", "url": "https://ontier.co.kr/brochure/",
-   "note": "교육 소개서 검색 제외(noindex) 풀고 사이트맵에 넣기 — 12/22 대외 공개"}
+ {
+  "publish": "2026-12-22",
+  "open": "brochure/index.html",
+  "url": "https://ontier.co.kr/brochure/",
+  "note": "교육 소개서 검색 제외(noindex) 풀고 사이트맵에 넣기 — 12/22 대외 공개"
+ }
 ]
