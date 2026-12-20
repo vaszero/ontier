@@ -94,7 +94,7 @@ def open_pages(today, dry):
             sm = sm.replace('</urlset>', f'  <url><loc>{j["url"]}</loc><lastmod>{today}</lastmod></url>\n</urlset>')
             wr(P('sitemap.xml'), sm)
         urls.append(j['url'])
-    if not dry:
+    if not dry and urls:
         if left: wr(pj, json.dumps(left, ensure_ascii=False, indent=1))
         else: os.remove(pj)
     return urls
