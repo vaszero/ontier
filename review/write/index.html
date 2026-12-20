@@ -50,7 +50,7 @@ if(!v('r_name'))return say('강사 이름을 적어 주세요.',1);if(!v('r_date
 if(v('r_body').length<200)return say('후기 내용을 200자 이상 적어 주세요. 지금 '+v('r_body').length+'자입니다.',1);
 if(!document.getElementById('r_c1').checked||!document.getElementById('r_c2').checked)return say('아래 두 가지 확인란에 표시해 주세요.',1);
 const b=document.getElementById('rsb');b.disabled=true;say('보내는 중입니다…');
-const d={access_key:'a8bfe5f6-7685-449f-bb21-77f595381c44',subject:'[온티어] 강사 후기 접수 - '+v('r_name'),from_name:'온티어 홈페이지 후기',
+const d={access_key:'86e597eb-23f1-4270-a68c-3d8b7b76cf65',subject:'[온티어] 강사 후기 접수 - '+v('r_name'),from_name:'온티어 홈페이지 후기',
 '강사 이름':v('r_name'),'강의 날짜':v('r_date'),'기관 표기':v('r_org'),'교육 분야':v('r_field'),'대상과 인원':v('r_who'),'후기 제목':v('r_title'),'후기 내용':v('r_body'),'기억에 남는 한마디':v('r_quote'),'블로그 원문':v('r_link'),'확인':'얼굴 가림·기관 표기 확인, 게재 동의'};
 try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(d)});const j=await r.json();
 if(j.success){f.reset();say('후기를 보냈습니다. 확인 후 강의 후기 게시판에 올려 드릴게요. 사진은 카카오톡 채널로 보내 주세요.')}else throw 0}
