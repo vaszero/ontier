@@ -20,6 +20,7 @@
 
 ## 강원 기업교육 (본거지: 강원 원주)
 
+- [교육 소개서](https://ontier.co.kr/brochure/): 세 갈래 교육, 하루 설계 예시, 결과 보고서 예시, 강사진, 진행 절차·서류 (PDF: https://ontier.co.kr/brochure/ontier-brochure.pdf)
 - [강원 기업교육 · 강원 강사 섭외](https://ontier.co.kr/gangwon/): 원주 본거지, 강원 18개 시군 당일 출강, 원주 혁신도시 공공기관·병원·시군청·농협·기업 대상, 강원 출강 기록 표
 - [강원 리더십·조직문화 교육](https://ontier.co.kr/gangwon/leadership/): 강원 중간관리자·팀장 리더십, 피드백과 업무 지시, 세대 이해 소통, 조직문화 워크숍, 원주 심평원 조직문화 워크숍 기록
 - [강원 CS교육](https://ontier.co.kr/gangwon/cs/): 강원 공공기관·시군청·기업 친절교육, 불만 고객·민원·전화 응대, 감정노동 관리, 미스터리 쇼핑
