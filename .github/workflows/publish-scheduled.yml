@@ -15,7 +15,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: 날짜가 된 후기 게시
-        run: python3 _tools/publish_scheduled.py
+        run: INDEXNOW_OUT=$RUNNER_TEMP/indexnow.txt python3 _tools/publish_scheduled.py
       - name: 바뀐 것 올리기
         run: |
           if [ -n "$(git status --porcelain)" ]; then
@@ -28,3 +28,13 @@ jobs:
           else
             echo "오늘 게시할 후기 없음"
           fi
+      - name: 네이버·빙에 새 글 알리기 (IndexNow)
+        run: |
+          F=$RUNNER_TEMP/indexnow.txt
+          [ -s "$F" ] || { echo "알릴 글 없음"; exit 0; }
+          sleep 150   # 홈페이지 반영 기다리기
+          URLS=$(python3 -c "import json;print(json.dumps(open('$F').read().split()))")
+          BODY="{\"host\":\"ontier.co.kr\",\"key\":\"46e32f728f37978d40866d190d50857f\",\"keyLocation\":\"https://ontier.co.kr/46e32f728f37978d40866d190d50857f.txt\",\"urlList\":$URLS}"
+          for EP in https://searchadvisor.naver.com/indexnow https://api.indexnow.org/indexnow; do
+            echo "$EP: $(curl -s -o /dev/null -w '%{http_code}' -X POST -H 'Content-Type: application/json; charset=utf-8' -d "$BODY" $EP)"
+          done

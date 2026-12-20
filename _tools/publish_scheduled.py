@@ -5,6 +5,8 @@ post.json의 publish 날짜(한국 시간)가 되었을 때 review/<slug>/ 로 �
 사용: python _tools/publish_scheduled.py [--date YYYY-MM-DD] [--dry]
 """
 import json, os, re, shutil, sys, datetime
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import build_rss
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SCH = os.path.join(ROOT, '_scheduled')
@@ -89,7 +91,16 @@ def main():
     print('오늘(한국):', today, '| 예약', len(items), '개')
     for d, s in items:
         print(' ', d, s, '(게시)' if d <= today else '(대기)')
+    done = []
     for d, s in items:
-        if d <= today: publish(s, today, dry)
+        if d <= today:
+            publish(s, today, dry)
+            done.append(s)
+    if done and not dry:
+        print('  rss.xml 글', build_rss.build(), '편')
+        out = os.environ.get('INDEXNOW_OUT')  # 워크플로가 네이버·빙에 알릴 주소 목록
+        if out:
+            urls = [f'https://ontier.co.kr/review/{s}/' for s in done] + ['https://ontier.co.kr/review/', 'https://ontier.co.kr/']
+            open(out, 'w', encoding='utf-8').write('\n'.join(urls))
 
 if __name__ == '__main__': main()
