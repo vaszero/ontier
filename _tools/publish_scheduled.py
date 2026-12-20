@@ -77,6 +77,28 @@ def publish(slug, today, dry):
     shutil.rmtree(src)
     print('  게시:', slug, '|', H)
 
+def open_pages(today, dry):
+    """_scheduled/pages.json: 날짜가 된 페이지의 검색 제외(noindex)를 풀고 사이트맵에 넣는다."""
+    pj = os.path.join(SCH, 'pages.json')
+    if not os.path.isfile(pj): return []
+    jobs = json.load(open(pj, encoding='utf-8')); left, urls = [], []
+    for j in jobs:
+        if j['publish'] > today: left.append(j); continue
+        print('  페이지 공개:', j['url'], '(시험)' if dry else '')
+        if dry: left.append(j); continue
+        t = rd(P(j['open']))
+        t = re.sub(r'<meta name="robots" content="noindex">\n?', '', t)
+        wr(P(j['open']), t)
+        sm = rd(P('sitemap.xml'))
+        if f'<loc>{j["url"]}</loc>' not in sm:
+            sm = sm.replace('</urlset>', f'  <url><loc>{j["url"]}</loc><lastmod>{today}</lastmod></url>\n</urlset>')
+            wr(P('sitemap.xml'), sm)
+        urls.append(j['url'])
+    if not dry:
+        if left: wr(pj, json.dumps(left, ensure_ascii=False, indent=1))
+        else: os.remove(pj)
+    return urls
+
 def main():
     a = sys.argv[1:]; dry = '--dry' in a
     today = a[a.index('--date') + 1] if '--date' in a else \
@@ -96,11 +118,12 @@ def main():
         if d <= today:
             publish(s, today, dry)
             done.append(s)
-    if done and not dry:
-        print('  rss.xml 글', build_rss.build(), '편')
+    opened = open_pages(today, dry)
+    if (done or opened) and not dry:
+        if done: print('  rss.xml 글', build_rss.build(), '편')
         out = os.environ.get('INDEXNOW_OUT')  # 워크플로가 네이버·빙에 알릴 주소 목록
         if out:
-            urls = [f'https://ontier.co.kr/review/{s}/' for s in done] + ['https://ontier.co.kr/review/', 'https://ontier.co.kr/']
+            urls = opened + ([f'https://ontier.co.kr/review/{s}/' for s in done] + ['https://ontier.co.kr/review/', 'https://ontier.co.kr/'] if done else [])
             open(out, 'w', encoding='utf-8').write('\n'.join(urls))
 
 if __name__ == '__main__': main()
