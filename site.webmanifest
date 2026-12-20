@@ -1,0 +1,20 @@
+{
+ "name": "온티어 기업교육연구소",
+ "short_name": "온티어",
+ "start_url": "/",
+ "display": "standalone",
+ "background_color": "#f3f1ec",
+ "theme_color": "#0f6b61",
+ "icons": [
+  {
+   "src": "/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}
