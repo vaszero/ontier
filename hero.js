@@ -32,7 +32,7 @@ const pearls=[[0xe2683f,.15,.4],[0x2bb3a3,.13,3.6]].map(([c,s,a])=>({m:add(new T
 let mob,W,H;const size=()=>{W=box.clientWidth;H=box.clientHeight;mob=W<=700;R.setSize(W,H,false);C.aspect=W/H;
  /* 구슬을 PC에서는 오른쪽, 휴대폰에서는 위쪽에 */
  const d=mob?Math.max(17,11.6/C.aspect*.98):Math.max(14.6,23/C.aspect);C.position.set(0,1.1,d);const h=d*Math.tan(Math.PI/12);C.userData={h};
- if(mob)C.setViewOffset(W,H,0,H*.2,W,H);else C.setViewOffset(W,H,-W*.21,-H*.01,W,H);C.updateProjectionMatrix()};
+ if(mob)C.setViewOffset(W,H,0,H*.27,W,H);else C.setViewOffset(W,H,-W*.21,-H*.01,W,H);C.updateProjectionMatrix()};
 addEventListener('resize',()=>{size();draw()});size();
 let mx=0,my=0,ax=0,ay=0,t=2.2,last=0,vis=true,q=new T.Vector3();
 addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
