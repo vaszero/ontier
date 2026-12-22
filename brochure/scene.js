@@ -20,7 +20,7 @@ function start() {
   // 가운데 구슬 (홈페이지 첫 화면과 같은 민트)
   const orb = new T.Mesh(new T.SphereGeometry(1.15, 64, 48), new T.MeshPhysicalMaterial({ color: '#5fcfbf', roughness: .12, clearcoat: 1, clearcoatRoughness: .08, sheen: .4, emissive: '#1a8f80', emissiveIntensity: .12 }));
   orb.castShadow = true; W.add(orb);
-  // 세 갈래 캡슐: 조직(진한 청록) · 일(남색) · 워크숍(산호)
+  // 세 갈래 캡슐: 조직(진한 청록) · 일(남색) · 워크샵(산호)
   const COL = ['#0f6b61', '#1f8f80', '#3fb3a1', '#2c5d86', '#4a7fae', '#7aa6cf', '#e0744f', '#ee9a72', '#f3bd8c'];
   const geo = new T.CapsuleGeometry(.36, .7, 8, 24);
   const B = COL.map((c, k) => { const m = new T.Mesh(geo, new T.MeshPhysicalMaterial({ color: c, roughness: .28, clearcoat: .9, clearcoatRoughness: .18, emissive: c, emissiveIntensity: 0 })); m.castShadow = m.receiveShadow = true; m.position.set((k - 4) * 1.2, 7, 0); m.userData.ph = k * .9; W.add(m); return m; });
