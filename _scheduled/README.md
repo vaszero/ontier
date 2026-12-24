@@ -10,4 +10,5 @@
  "img_alt": "대표 사진 설명(검색 키워드 포함)", "field_pages": ["ai/index.html"]}
 ```
 category: cs, org, lead, heal, care, career, ai, biz(소상공인·창업)
+힐링·색채심리 후기는 field_pages에 "healing/index.html"도 넣는다(직원 힐링 프로그램 페이지 후기 칸).
 매일 한국 시간 오전 9시에 날짜가 된 것을 자동으로 게시한다(.github/workflows/publish-scheduled.yml).
