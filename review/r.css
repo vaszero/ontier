@@ -1,7 +1,7 @@
 .rvl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:22px;margin-top:clamp(30px,3vw,50px);list-style:none;padding:0}
 .rvc{position:relative;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s}.rvc:hover{transform:translateY(-3px)}.rvc[hidden]{display:none}
 .rvc .ov{position:absolute;inset:0;z-index:1}
-.rvc img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+.rvc img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;display:block}
 .rvc>div{padding:22px 24px 26px;display:flex;flex-direction:column;gap:11px;flex:1}
 .tg{display:flex;flex-wrap:wrap;gap:6px}.tg span{font-size:14px;font-weight:700;color:var(--mint);background:#e9f4f2;border-radius:8px;padding:5px 9px}
 .rvc h2,.rvc h3{font-size:clamp(20px,1.5vw,23px);line-height:1.4}.rvc p{color:var(--dim);font-size:16.5px;line-height:1.7}
